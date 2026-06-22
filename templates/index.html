@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weed Detector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Weed Detector</h1>
+      <p>
+        Upload an image and the interface will detect weeds and draw bounding
+        boxes around them.
+      </p>
+
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required />
+        <button type="submit">Upload and Detect</button>
+      </form>
+
+      {% if message %}
+      <div class="message">{{ message }}</div>
+      {% endif %} {% if image_url %}
+      <div class="result">
+        <h2>Detection Result</h2>
+        <img src="{{ image_url }}" alt="Detected Image" />
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
